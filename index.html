@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday Pookiee 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #fff5f7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Flowers */
+        .flower-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(10px) rotate(10deg); }
+            50% { transform: translateY(-40px) translateX(0px) rotate(20deg); }
+            75% { transform: translateY(-20px) translateX(-10px) rotate(10deg); }
+        }
+
+        .flower:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 2.5rem; }
+        .flower:nth-child(2) { top: 20%; right: 8%; animation-delay: 1s; font-size: 2rem; }
+        .flower:nth-child(3) { top: 50%; left: 3%; animation-delay: 2s; font-size: 2.2rem; }
+        .flower:nth-child(4) { top: 60%; right: 5%; animation-delay: 1.5s; font-size: 2.3rem; }
+        .flower:nth-child(5) { top: 80%; left: 10%; animation-delay: 0.5s; font-size: 2rem; }
+        .flower:nth-child(6) { top: 75%; right: 12%; animation-delay: 2.5s; font-size: 2.4rem; }
+        .flower:nth-child(7) { top: 35%; right: 3%; animation-delay: 1.2s; font-size: 2.1rem; }
+        .flower:nth-child(8) { top: 45%; left: 15%; animation-delay: 0.8s; font-size: 2rem; }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #d63384;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .header p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #c2185b;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Envelope */
+        .envelope-container {
+            perspective: 1000px;
+            margin: 40px 0;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .envelope {
+            width: 350px;
+            height: 250px;
+            background: linear-gradient(135deg, #fff 0%, #ffe4e9 100%);
+            border: 3px solid #ff69b4;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 10px 10px 0 0;
+            transform-origin: bottom center;
+            transition: transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .envelope:hover .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-content {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #d63384;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .flower-deco {
+            position: absolute;
+            font-size: 1.5rem;
+        }
+
+        .flower-deco-1 { top: -15px; left: -15px; }
+        .flower-deco-2 { top: -15px; right: -15px; }
+        .flower-deco-3 { bottom: -15px; left: -15px; }
+        .flower-deco-4 { bottom: -15px; right: -15px; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #fff5f7 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff69b4;
+            background: none;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .letter-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .letter-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #d63384;
+            margin-top: 20px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: #c2185b;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .letter-header p {
+            font-style: italic;
+            color: #ff69b4;
+        }
+
+        /* Song Sections */
+        .song-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 105, 180, 0.1);
+            border-left: 4px solid #ff69b4;
+            border-radius: 10px;
+        }
+
+        .song-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .lyrics {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.3rem;
+            color: #c2185b;
+            line-height: 2;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .album-cover {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .album-cover img {
+            max-width: 150px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+
+        .emoji-deco {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji-item {
+            font-size: 2rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .emoji-item:nth-child(2) { animation-delay: 0.1s; }
+        .emoji-item:nth-child(3) { animation-delay: 0.2s; }
+        .emoji-item:nth-child(4) { animation-delay: 0.3s; }
+        .emoji-item:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Bubu and Dudu sticker-like elements */
+        .sticker {
+            font-size: 3rem;
+            position: absolute;
+            opacity: 0.7;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .sticker-1 { top: 15%; right: 10%; animation-delay: 0s; }
+        .sticker-2 { bottom: 20%; left: 8%; animation-delay: 1s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Button */
+        .btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff5f7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1493;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .envelope {
+                width: 280px;
+                height: 200px;
+            }
+
+            .modal-content {
+                padding: 25px;
+                margin: 20px;
+            }
+
+            .letter-content {
+                font-size: 1rem;
+            }
+
+            .song-section {
+                padding: 15px;
+            }
+
+            .lyrics {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Flowers Background -->
+    <div class="flower-container" id="flowerContainer">
+        <div class="flower">🌹</div>
+        <div class="flower">🌷</div>
+        <div class="flower">💐</div>
+        <div class="flower">🌺</div>
+        <div class="flower">🌸</div>
+        <div class="flower">🌼</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌹</div>
+    </div>
+
+    <!-- Stickers -->
+    <div class="sticker sticker-1">🧸</div>
+    <div class="sticker sticker-2">💕</div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="header">
+            <h1>Happy 20th Birthday</h1>
+            <p>To My Love 💕</p>
+        </div>
+
+        <!-- Envelope -->
+        <div class="envelope-container">
+            <div class="envelope" onclick="openLetter()">
+                <div class="envelope-flap">💌</div>
+                <div class="envelope-content">Click to open 💕</div>
+                <div class="flower-deco flower-deco-1">🌹</div>
+                <div class="flower-deco flower-deco-2">🌷</div>
+                <div class="flower-deco flower-deco-3">🌸</div>
+                <div class="flower-deco flower-deco-4">💐</div>
+            </div>
+        </div>
+
+        <div class="emoji-deco">
+            <div class="emoji-item">❤️</div>
+            <div class="emoji-item">🌹</div>
+            <div class="emoji-item">💕</div>
+            <div class="emoji-item">🌷</div>
+            <div class="emoji-item">✨</div>
+        </div>
+
+        <button class="btn" onclick="triggerConfetti()">Celebrate! 🎉</button>
+    </div>
+
+    <!-- Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLetter()">&times;</button>
+
+            <div class="letter-header">
+                <h2>To My Pookiee 💕</h2>
+                <p>On Your Beautiful 20th Birthday</p>
+            </div>
+
+            <div class="letter-content">
+                <p style="font-weight: bold; color: #ff69b4; margin-bottom: 20px;">Congratulations on successfully turning 20 years old! 🎂</p>
+
+                <p>You've officially left your teenage years behind and stepped into adulthood. I'm so proud to celebrate this milestone with you. You're no longer a teenager—you're a real adult now, and I can't wait to experience this new chapter with you.</p>
+
+                <p style="margin-top: 20px;">We've been together since 2024, and now it's 2026. But you know what? Before we even became a couple, I had so many feelings for you. I wanted to love you with the best version of myself possible, and honestly, I still think I don't measure up. But I'm constantly learning how to love you better, day by day, moment by moment.</p>
+
+                <p style="margin-top: 20px;">Even after so many dates, so much time spent together, whenever I'm with you, it feels like the first time we're seeing each other. I get butterflies in my stomach—so excited, so nervous, so deeply in love with you. Every single time feels magical and new.</p>
+
+                <p style="margin-top: 20px;">That night we slept together for the first time... it was one of the happiest moments of my entire life. I couldn't sleep much because I didn't want to waste a single second not looking at your beautiful face, not kissing you, not being completely present with you. I would have frozen that moment forever if I could.</p>
+
+                <p style="margin-top: 20px;">I always want to be with you. Always want to hug you for so long that I never have to let you go. I want to stop time so we can stay in those perfect moments together a little bit longer. Every love song I hear reminds me of a moment with you, and it makes me feel even more love in my heart.</p>
+
+                <p style="margin-top: 20px;">I guess I'm being a little too romantic and flirty, hehe, but it's your birthday, so I'm allowed! 😊</p>
+
+                <p style="margin-top: 20px; font-weight: bold; color: #ff69b4;">I hope you have a healthy and wonderful life ahead. Whatever you pursue in your career, whatever dreams you chase, you'll have my full support and all of my love. I'm here for you, always.</p>
+
+                <div class="emoji-deco">
+                    <div class="emoji-item">💕</div>
+                    <div class="emoji-item">🌹</div>
+                    <div class="emoji-item">✨</div>
+                    <div class="emoji-item">💗</div>
+                </div>
+
+                <div class="letter-signature">
+                    Happy Birthday, Pookiee<br>
+                    I Love You So Much... 💕
+                </div>
+            </div>
+
+            <!-- Songs Section -->
+            <div style="margin-top: 30px; border-top: 2px solid #ff69b4; padding-top: 30px;">
+                <h3 style="text-align: center; font-family: 'Playfair Display', serif; color: #c2185b; margin-bottom: 30px; font-size: 1.8rem;">Our Love Songs 🎵</h3>
+
+                <!-- As I Am -->
+                <div class="song-section">
+                    <div class="song-title">💕 As I Am - Justin Bieber</div>
+                    <div class="album-cover">
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Album: Justice</p>
+                        <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">🎵 Album Cover</div>
+                    </div>
+                    <div class="lyrics">
+                        "You're there for me when I was acting...<br>
+                        It's a miracle you didn't run away"
+                    </div>
+                    <p style="text-align: center; font-style: italic; color: #888; margin-top: 10px;">Because you stuck with me through everything, even when I was being my imperfect self. You're my miracle. 💕</p>
+                </div>
+
+                <!-- Better Man -->
+                <div class="song-section">
+                    <div class="song-title">💕 Better Man - Justin Bieber</div>
+                    <div class="album-cover">
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Album: Justice</p>
+                        <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">🎵 Album Cover</div>
+                    </div>
+                    <div class="lyrics">
+                        "When you take my hand baby...<br>
+                        I can tell you gonna like this"
+                    </div>
+                    <p style="text-align: center; font-style: italic; color: #888; margin-top: 10px;">Because every moment with you feels right. When I hold your hand, I know we're going to have an amazing time together. 💕</p>
+                </div>
+
+                <!-- Love Song -->
+                <div class="song-section">
+                    <div class="song-title">💕 Love Song - Justin Bieber</div>
+                    <div class="album-cover">
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Album: Changes</p>
+                        <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">🎵 Album Cover</div>
+                    </div>
+                    <div class="lyrics">
+                        "Times get prettier with you...<br>
+                        I want to write you a love song baby"
+                    </div>
+                    <p style="text-align: center; font-style: italic; color: #888; margin-top: 10px;">That's what I'm doing right now. Making your life prettier, writing you love songs with my heart. You make everything beautiful. 💕</p>
+                </div>
+
+                <!-- I Do -->
+                <div class="song-section">
+                    <div class="song-title">💕 I Do - Justin Bieber (Full Song Dedication)</div>
+                    <div class="album-cover">
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">From the Heart</p>
+                        <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">🎵 I Do</div>
+                    </div>
+                    <div class="lyrics">
+                        "I don't know how to love like this,<br>
+                        But I'm willing to try for you<br>
+                        Everything feels new,<br>
+                        When I'm loving you..."
+                    </div>
+                    <p style="text-align: center; font-style: italic; color: #888; margin-top: 10px;">This whole song is about us. About figuring out love together, about how everything is brand new and beautiful when it's with you. 💕</p>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-family: 'Great Vibes', cursive; font-size: 1.5rem; color: #d63384;">Forever Yours ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Open Letter
+        function openLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.add('show');
+            triggerConfetti();
+        }
+
+        // Close Letter
+        function closeLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('letterModal');
+            if (event.target == modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        // Confetti Animation
+        function triggerConfetti() {
+            const confettiPieces = ['🎉', '💕', '🌹', '✨', '💐', '🎊', '💗', '🌷', '❤️'];
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.textContent = confettiPieces[Math.floor(Math.random() * confettiPieces.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Initial confetti on load
+        window.addEventListener('load', () => {
+            // Optional: uncomment to show confetti on page load
+            // triggerConfetti();
+        });
+
+        // Keyboard shortcut to open letter (press 'e' for envelope)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'e' || e.key === 'E') {
+                openLetter();
+            }
+            if (e.key === 'Escape') {
+                closeLetter();
+            }
+        });
+    </script>
+</body>
+</html>
